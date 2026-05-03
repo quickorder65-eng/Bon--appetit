@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alina Cafe — Portfolio Demo Concept</title>
+  <style>
+    :root {
+      --wood: #24170f;
+      --wood-2: #372316;
+      --coffee: #5a3822;
+      --cream: #f4ead8;
+      --cream-soft: #d8c6a8;
+      --gold: #b99357;
+      --muted: #9d8467;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--wood);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(185,147,87,.20), transparent 34%),
+        radial-gradient(circle at 85% 25%, rgba(244,234,216,.08), transparent 28%),
+        linear-gradient(115deg, rgba(255,255,255,.035), transparent 40%);
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(185,147,87,.18), transparent 35%),
+        linear-gradient(135deg, #1a100a, #2b1b11 55%, #120b07);
+      display: grid;
+      place-items: center;
+      animation: introOut 1.2s ease forwards;
+      animation-delay: 3.2s;
+    }
+
+    .intro p {
+      max-width: 720px;
+      padding: 0 24px;
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(22px);
+      animation: introText 2.7s ease forwards;
+    }
+
+    @keyframes introText {
+      0% { opacity: 0; transform: translateY(22px); filter: blur(8px); }
+      35%, 75% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-14px); filter: blur(6px); }
+    }
+
+    @keyframes introOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 22px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(36, 23, 15, .55);
+      border-bottom: 1px solid rgba(244,234,216,.08);
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .demo-note {
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      font-family: Arial, sans-serif;
+      font-size: .86rem;
+      color: var(--cream-soft);
+    }
+
+    nav a {
+      opacity: .78;
+      transition: .3s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+    }
+
+    section {
+      padding: 110px 6vw;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 60px;
+      align-items: center;
+      padding-top: 150px;
+      background:
+        linear-gradient(rgba(36,23,15,.30), rgba(36,23,15,.95)),
+        radial-gradient(circle at 72% 38%, rgba(185,147,87,.18), transparent 28%);
+    }
+
+    .kicker {
+      font-family: Arial, sans-serif;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: .78rem;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 400;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      font-size: clamp(3.6rem, 8vw, 8rem);
+      line-height: .92;
+      max-width: 900px;
+    }
+
+    .hero p {
+      margin-top: 28px;
+      max-width: 560px;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      line-height: 1.55;
+      color: var(--cream-soft);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: Arial, sans-serif;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(244,234,216,.22);
+      background: rgba(244,234,216,.08);
+      transition: .35s ease;
+    }
+
+    .btn.primary {
+      background: var(--cream);
+      color: var(--wood);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 50px rgba(0,0,0,.24);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 520px;
+      border-radius: 260px 260px 22px 22px;
+      overflow: hidden;
+      background:
+        linear-gradient(to top, rgba(20,12,7,.85), transparent 70%),
+        radial-gradient(circle at 50% 30%, rgba(244,234,216,.20), transparent 18%),
+        linear-gradient(135deg, #6a4328, #2b1b11 60%, #110b07);
+      border: 1px solid rgba(244,234,216,.14);
+      box-shadow: 0 40px 100px rgba(0,0,0,.38);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border: 1px solid rgba(244,234,216,.18);
+      border-radius: inherit;
+    }
+
+    .hero-card .rating {
+      position: absolute;
+      bottom: 32px;
+      left: 32px;
+      right: 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      color: var(--cream-soft);
+      font-size: .95rem;
+    }
+
+    .number {
+      font-family: Georgia, serif;
+      color: var(--cream);
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      line-height: 1.7;
+      color: var(--cream-soft);
+    }
+
+    .story-text {
+      display: grid;
+      gap: 26px;
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: var(--cream-soft);
+    }
+
+    .memory-line {
+      margin-top: 42px;
+      padding-left: 24px;
+      border-left: 1px solid var(--gold);
+      color: var(--cream);
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    .food {
+      background: linear-gradient(180deg, rgba(55,35,22,.65), rgba(36,23,15,.95));
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 52px;
+    }
+
+    .dish {
+      min-height: 310px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 28px;
+      border: 1px solid rgba(244,234,216,.12);
+      background:
+        linear-gradient(to top, rgba(19,11,7,.92), rgba(19,11,7,.20)),
+        radial-gradient(circle at 50% 25%, rgba(185,147,87,.25), transparent 33%),
+        var(--coffee);
+      transition: .4s ease;
+    }
+
+    .dish:nth-child(even) {
+      transform: translateY(32px);
+    }
+
+    .dish:hover {
+      transform: translateY(-8px);
+      border-color: rgba(185,147,87,.55);
+    }
+
+    .dish:nth-child(even):hover {
+      transform: translateY(18px);
+    }
+
+    .dish h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .dish p, .atmo-card p, .scene p, .honest p {
+      font-family: Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--cream-soft);
+    }
+
+    .atmosphere {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .atmo-card {
+      min-height: 420px;
+      padding: 42px;
+      border-radius: 34px;
+      background: rgba(244,234,216,.055);
+      border: 1px solid rgba(244,234,216,.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .atmo-card::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      right: -90px;
+      bottom: -90px;
+      background: radial-gradient(circle, rgba(185,147,87,.22), transparent 65%);
+    }
+
+    .atmo-card h3 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      margin-top: 30px;
+      font-family: Arial, sans-serif;
+      color: var(--cream-soft);
+    }
+
+    .list span {
+      border-top: 1px solid rgba(244,234,216,.13);
+      padding-top: 14px;
+    }
+
+    .honest {
+      max-width: 980px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 100px 7vw;
+      border-top: 1px solid rgba(244,234,216,.12);
+      border-bottom: 1px solid rgba(244,234,216,.12);
+    }
+
+    .honest h2 {
+      margin-bottom: 22px;
+    }
+
+    .honest p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .scenes {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+    }
+
+    .scene {
+      min-height: 300px;
+      padding: 34px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(244,234,216,.08), rgba(185,147,87,.07));
+      border: 1px solid rgba(244,234,216,.11);
+    }
+
+    .scene.large {
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(to top, rgba(20,12,7,.9), transparent 60%),
+        radial-gradient(circle at 35% 25%, rgba(185,147,87,.22), transparent 30%),
+        #3a2518;
+    }
+
+    .scene h3 {
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      margin-bottom: 14px;
+    }
+
+    .scene-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .location {
+      min-height: 70vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 75% 50%, rgba(185,147,87,.16), transparent 34%),
+        linear-gradient(180deg, rgba(36,23,15,.95), #160d08);
+    }
+
+    .address-box {
+      padding: 42px;
+      border-radius: 36px;
+      background: rgba(244,234,216,.07);
+      border: 1px solid rgba(244,234,216,.14);
+      box-shadow: 0 28px 80px rgba(0,0,0,.25);
+    }
+
+    .address-box p {
+      font-family: Arial, sans-serif;
+      color: var(--cream-soft);
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 3;
+      padding: 40px 6vw;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      border-top: 1px solid rgba(244,234,216,.11);
+      background: #120b07;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero, .split, .location, .scenes, .atmosphere {
+        grid-template-columns: 1fr;
+      }
+      .hero-card { min-height: 430px; }
+      .food-grid { grid-template-columns: 1fr 1fr; }
+      .dish:nth-child(even) { transform: none; }
+      .dish:nth-child(even):hover { transform: translateY(-8px); }
+      section { padding: 86px 6vw; }
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 18px 5vw; }
+      .demo-note { display: none; }
+      h1 { font-size: 3.4rem; }
+      .food-grid { grid-template-columns: 1fr; }
+      .dish { min-height: 260px; }
+      .atmo-card, .address-box, .scene { padding: 28px; }
+      .hero-card .rating { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro">
+    <p>Still here.<br>Still warm.</p>
+  </div>
+
+  <div class="grain"></div>
+
+  <header>
+    <a href="#top" class="brand">Alina Cafe</a>
+    <nav>
+      <a href="#story">История</a>
+      <a href="#food">Кухня</a>
+      <a href="#atmosphere">Атмосфера</a>
+      <a href="#location">Адрес</a>
+    </nav>
+    <div class="demo-note">Portfolio demo concept</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="reveal">
+        <div class="kicker">a place with memory</div>
+        <h1>Кафе, в которое возвращаются</h1>
+        <p>Домашняя кухня, спокойная атмосфера и место, где всё по-настоящему. No rush. No show. Просто своё.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#food">View Menu</a>
+          <a class="btn" href="#location">Find Us</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="rating">
+          <div><span class="number">4.6</span><br>462 отзыва</div>
+          <div>Панфилова 154<br>Открыто до 00:00</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="split">
+      <div class="reveal">
+        <div class="kicker">not about trends</div>
+        <h2>Здесь есть своя аура</h2>
+        <p class="lead">Alina Cafe ощущается как место, которое давно стало частью города. Сюда заходят не за вау-эффектом, а за ощущением спокойствия.</p>
+      </div>
+      <div class="story-text reveal">
+        <p>Есть кафе, которые каждый сезон меняют стиль, меню и настроение. А есть места, которые остаются собой. И в этом их сила.</p>
+        <p>Сюда приходят на обед, встречаются после дел, приводят семью, возвращаются за знакомым вкусом и привычной атмосферой.</p>
+        <p>Здесь не нужно никому ничего доказывать. Можно просто сесть за стол, заказать любимое блюдо и почувствовать, что время стало немного тише.</p>
+        <div class="memory-line">“A place that doesn’t try to impress — and still stays with you.”</div>
+      </div>
+    </section>
+
+    <section id="food" class="food">
+      <div class="reveal">
+        <div class="kicker">home-style food</div>
+        <h2>Еда без лишней игры</h2>
+        <p class="lead">Большие порции, понятный вкус и блюда, которые выбирают не для фотографии, а чтобы поесть хорошо. Comfort food, без лишней игры.</p>
+      </div>
+      <div class="food-grid">
+        <article class="dish reveal">
+          <h3>Манты</h3>
+          <p>Горячие, сытные, знакомые. То самое блюдо, ради которого можно вернуться ещё раз.</p>
+        </article>
+        <article class="dish reveal">
+          <h3>Конина</h3>
+          <p>Классика на столе. Просто, уважительно к вкусу и без лишней подачи.</p>
+        </article>
+        <article class="dish reveal">
+          <h3>Салаты</h3>
+          <p>Для тех, кто хочет что-то легче, но всё ещё по-домашнему щедро.</p>
+        </article>
+        <article class="dish reveal">
+          <h3>Десерты</h3>
+          <p>Спокойное завершение вечера: чай, сладкое и разговор без спешки.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="atmosphere">
+      <div class="atmosphere">
+        <div class="atmo-card reveal">
+          <div class="kicker">service</div>
+          <h3>Когда о тебе помнят</h3>
+          <p>Здесь ценят простые вещи: чтобы заказ приняли внимательно, принесли быстро и не мешали разговору.</p>
+          <div class="list">
+            <span>— внимательные официанты</span>
+            <span>— быстрый сервис</span>
+            <span>— спокойное отношение к гостю</span>
+          </div>
+        </div>
+        <div class="atmo-card reveal">
+          <div class="kicker">evening light</div>
+          <h3>Тишина в центре</h3>
+          <p>Терраса, тень деревьев, пианино и мягкий свет — атмосфера, где хочется говорить тише.</p>
+          <div class="list">
+            <span>— тихая терраса</span>
+            <span>— тень деревьев</span>
+            <span>— пианино и вечерное настроение</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="honest reveal">
+      <div class="kicker">honest note</div>
+      <h2>Не всё идеально. И всё же сюда возвращаются.</h2>
+      <p>В таких местах ценят не безупречность, а характер. Иногда важнее не новый интерьер и не модная подача, а ощущение, что здесь по-настоящему.</p>
+    </section>
+
+    <section>
+      <div class="reveal">
+        <div class="kicker">daily life</div>
+        <h2>Сцены обычной жизни</h2>
+      </div>
+      <div class="scenes">
+        <article class="scene large reveal">
+          <h3>Обед с семьёй</h3>
+          <p>Большой стол, понятные блюда, разговоры без спешки. Место, где всем находится что заказать.</p>
+        </article>
+        <div class="scene-stack">
+          <article class="scene reveal">
+            <h3>Встреча с друзьями</h3>
+            <p>Не шумно, не пафосно, не слишком официально. Просто удобно быть вместе.</p>
+          </article>
+          <article class="scene reveal">
+            <h3>Спокойный вечер</h3>
+            <p>Чай, десерт, мягкий свет и город, который на время остается за дверью.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="location">
+      <div class="reveal">
+        <div class="kicker">Almaty center</div>
+        <h2>Тихое место в центре города</h2>
+        <p class="lead">Не нужно искать особый повод. Иногда достаточно просто зайти и почувствовать атмосферу.</p>
+      </div>
+      <div class="address-box reveal">
+        <h3>Alina Cafe</h3>
+        <p>
+          Панфилова 154, Алматы<br>
+          Телефон: +7 7272 67 16 21<br>
+          Открыто до 00:00<br><br>
+          <strong>Зайдите и почувствуйте атмосферу.</strong>
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="tel:+77272671621">Call</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Panfilova%20154%20Almaty" target="_blank">Open Map</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Alina Cafe — portfolio demo redesign concept</span>
+    <span>Не официальный сайт. Концепт для портфолио.</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (event) => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
